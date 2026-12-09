@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100e1b">
+  <title>Web Wrap · Your year on the web</title>
+  <link rel="icon" href="assets/icon-32.png">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="frame topbar-inner">
+      <a class="brand" href="#top"><img src="assets/icon-32.png" width="34" height="34" alt="">Web<span>Wrap</span></a>
+      <nav aria-label="Dashboard"><a href="#top" aria-current="location">Overview</a><a href="#activity">Activity</a></nav>
+      <label class="year-select"><span data-icon="calendar"></span><span class="sr-only">Recap year</span><select id="year"></select><span data-icon="chevron"></span></label>
+    </div>
+  </header>
+  <main id="top" class="frame">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-content">
+        <div class="eyebrow"><span class="status-dot"></span><span id="edition">YEAR IN REVIEW</span></div>
+        <h1 id="hero-title">Your year<br>on the <em>web.</em></h1>
+        <p>From daily scrolls to deep rabbit holes. Revisit the places and patterns that shaped your time online.</p>
+        <div class="hero-actions">
+          <button class="button primary" id="story-open" disabled><span data-icon="play"></span> Play my recap</button>
+          <button class="button secondary" id="export" disabled><span data-icon="download"></span> Save card</button>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="snapshot-title" class="section">
+      <div class="section-heading">
+        <div><h2 id="snapshot-title">Your browsing snapshot</h2><p id="range" role="status">Getting your recap ready…</p></div>
+        <button class="source-badge" id="source" type="button" title="About this data" aria-haspopup="dialog"><span data-icon="shield"></span><span id="source-label">On-device data</span></button>
+      </div>
+      <div id="notice" class="notice" hidden>
+        <p id="notice-text"></p>
+        <button id="retry" class="button secondary" hidden>Try again</button>
+      </div>
+      <div class="metrics">
+        <article class="metric"><span class="metric-icon lime" data-icon="layers"></span><strong id="total">—</strong><h3>Page visits</h3><p>Pages you opened</p></article>
+        <article class="metric"><span class="metric-icon purple" data-icon="globe"></span><strong id="domains">—</strong><h3>Unique sites</h3><p>Different hostnames</p></article>
+        <article class="metric"><span class="metric-icon pink" data-icon="flame"></span><strong id="streak">—</strong><h3>Longest streak</h3><p>Consecutive days online</p></article>
+        <article class="metric"><span class="metric-icon blue" data-icon="clock"></span><strong id="peak">—</strong><h3>Peak hour</h3><p>Local time</p></article>
+      </div>
+    </section>
+
+    <div class="details section" id="activity">
+      <section class="panel" aria-labelledby="sites-title">
+        <div class="panel-heading"><span class="metric-icon purple" data-icon="globe"></span><div><h2 id="sites-title">Your top sites</h2><p>Ranked by page visits</p></div></div>
+        <ol class="site-list" id="sites"></ol>
+        <p class="empty" id="sites-empty">Waiting for data…</p>
+      </section>
+      <section class="panel activity-panel" aria-labelledby="activity-title">
+        <div class="panel-heading"><span class="metric-icon lime" data-icon="activity"></span><div><h2 id="activity-title">Browsing rhythm</h2><p>Page visits by month</p></div></div>
+        <label class="compare-control"><input type="checkbox" id="compare"> Compare with previous year</label><div class="chart-legend" id="chart-legend" hidden></div>
+        <div class="chart" id="chart" aria-label="Monthly browsing activity"></div>
+        <p class="chart-caption" id="chart-caption">Select a month to see its visit count.</p>
+      </section>
+    </div>
+
+    <footer><span>Web Wrap</span><button class="text-button" id="mode-toggle" hidden>View sample data</button><span>Processed on this device</span></footer>
+  </main>
+  <dialog id="story" class="story" aria-labelledby="slide-title">
+    <div class="story-top"><div id="progress" class="progress" aria-hidden="true"></div><button id="story-close" class="icon-button" aria-label="Close recap"><span data-icon="close"></span></button></div>
+    <div class="story-content" aria-live="polite">
+      <p id="slide-label" class="eyebrow"></p><h2 id="slide-title"></h2><p id="slide-copy"></p>
+    </div>
+    <div class="story-bottom"><button class="button secondary" id="previous"><span data-icon="left"></span>Previous</button><button class="button primary" id="next">Next<span data-icon="right"></span></button></div>
+  </dialog>
+  <dialog id="data-dialog" aria-labelledby="data-title">
+    <h2 id="data-title">About your recap</h2>
+    <p id="data-copy"></p>
+    <div id="archive-controls" hidden>
+      <p id="archive-status" role="status"></p>
+      <div class="dialog-actions">
+        <button class="button primary" id="archive-toggle" type="button">Enable archive</button>
+        <button class="button secondary" id="archive-clear" type="button" hidden>Clear archive</button>
+      </div>
+      <div class="archive-confirm" id="archive-confirm" hidden>
+        <p>Clear saved visits and turn off the archive? Visits still in your browser history will appear in your recap.</p>
+        <div class="dialog-actions"><button class="button secondary" id="clear-cancel" type="button">Cancel</button><button class="button primary" id="clear-confirm" type="button">Clear saved visits</button></div>
+      </div>
+    </div>
+    <form method="dialog"><button class="text-button">Done</button></form>
+  </dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>
+
